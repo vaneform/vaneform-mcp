@@ -44,6 +44,14 @@ Cursor（`~/.cursor/mcp.json`）：
 { "mcpServers": { "vaneform": { "url": "https://vaneform.com/mcp", "headers": { "Authorization": "Bearer vf_live_…" } } } }
 ```
 
+Meta Muse（Custom Connector `/mcp` 或 Secure VM REST）：
+- **Custom Connector**：填入 Streamable HTTP 端点 `https://vaneform.com/mcp` 与请求头 `Authorization: Bearer vf_live_…`，按 `get_account`（0 积分）→ `compare_bulk` → `lookup_domain`（24 小时内共享回执 0 额外积分）→ `research_site`（0 积分）跑每周竞品简报。
+- **Secure VM**：在环境变量中配置 `VANEFORM_API_KEY`，拉取 [vaneform.com/skill.md](https://vaneform.com/skill.md) 与 [OpenAPI](https://vaneform.com/api/v1/openapi.json)，调用 `GET /api/v1/bulk`、`GET /api/v1/domains/{domain}` 或 `POST /api/v1/traffic/bulk`（单次最多 100 个域名）。
+
+Grok Bot（Streamable HTTP `/mcp` 验证 X 爆款发布）：
+- 接入 `https://vaneform.com/mcp` 与 `Authorization: Bearer vf_live_…`，提取 X 发布帖根域名后先调 `compare_bulk`（同时拉取访问量、`scale.sources` `0–1` 渠道占比与 RDAP 注册信息；只要 scale 或 registry 返回可用数据即计 1 积分/域名，全缺失或出错计 0 积分）。
+- 对 `scale.status: "ready"` 的域名续调 `lookup_domain` 补齐站点概况与外链排名（命中 24 小时共享回执，0 额外积分）；对新域名的 `scale.status: "missing"` 保留 `null` 并调用 0 积分 `research_site`（`site-overview`）核验在线首页与 RDAP 创建日期。Pro 关键词调用（`lookup_keyword` 未命中 60 积分、缓存命中或 `status: empty` 为 0 积分；`include=search` 有已存词表时共 200 积分、无词表为 1 积分）须先征得明确同意。
+
 Claude Desktop（本地代理，`claude_desktop_config.json`）：
 
 ```json
@@ -74,9 +82,16 @@ Skill 要求把流量数字写成第三方估算，注明月份和置信度，�
 
 `package.json` 的 `0.1.3` 是 npm 客户端版本，还没发布。`server.json` 的 `1.4.3` 是 MCP Registry 上托管服务器的版本。两套版本各自递增，不要当成同一个数。发布步骤见 [RELEASING.md](RELEASING.md)。
 
+## 集成指南与文档
+
+- [Meta Muse 网站流量与竞品研究指南](https://vaneform.com/guides/meta-muse-website-traffic-mcp)
+- [Grok Bot 验证 X 爆款项目真实流量指南](https://vaneform.com/guides/grok-bot-x-launch-traffic-validation-mcp)
+- [Meta Muse vs. Claude Code vs. Grok Bot 流量研究对比](https://vaneform.com/guides/meta-muse-vs-claude-code-vs-grok-bot-traffic-research)
+- [API 与 MCP 文档（`/docs/api`）](https://vaneform.com/docs/api)
+
 ## 解读
 
-- `status: "missing"` 表示还没有缓存快照，流量是未知，不是零。用 `compare_bulk` 可以拉取流量（每个有数据的域名 1 积分）。
+- `status: "missing"` 表示还没有缓存快照，流量未知，留空不填零。用 `compare_bulk` 可以拉取流量（每个有数据的域名 1 积分）。
 - 每个估算值都带月份（`as_of`）和置信度（`confidence`）。
 - 引用格式：Vaneform（数据：第三方流量估算）。
 

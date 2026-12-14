@@ -107,6 +107,23 @@ export VANEFORM_API_KEY=vf_live_…
 codex mcp add vaneform --url https://vaneform.com/mcp --bearer-token-env-var VANEFORM_API_KEY
 ```
 
+### Meta Muse (Custom Connector `/mcp` & Secure VM REST)
+
+1. **Custom Connector (Streamable HTTP MCP)**: Add `https://vaneform.com/mcp` with `Authorization: Bearer vf_live_…` (unauthenticated `initialize` and `tools/list` expose all 10 tool schemas immediately; `tools/call` uses your key). Ideal for weekly competitor traffic briefs calling `get_account` (0 credits) -> `compare_bulk` -> `lookup_domain` (0 extra credits via the shared 24-hour receipt) -> `research_site` (0 credits).
+2. **Secure VM (`/skill.md` + OpenAPI REST)**: Store `VANEFORM_API_KEY` in Secure VM secret storage, save <https://vaneform.com/skill.md> alongside <https://vaneform.com/api/v1/openapi.json>, and call `GET /api/v1/bulk` (3 domains Free / 30 Pro), `GET /api/v1/domains/{domain}`, or `POST /api/v1/traffic/bulk` (up to 100 domains/call from prepaid packs).
+
+Guide: [Meta Muse website traffic & competitor research](https://vaneform.com/guides/meta-muse-website-traffic-mcp).
+
+### Grok Bot (Streamable HTTP `/mcp` for Viral X Launch Validation)
+
+Connect Grok Bot to `https://vaneform.com/mcp` (`transport: streamable-http`, header `Authorization: Bearer vf_live_…`) to cross-check domains from viral X launch threads against real web traction:
+
+1. Call `compare_bulk` first (up to 3 domains on Free, 30 on Pro): unlike cache-only `lookup_domain`, `compare_bulk` fetches missing visit snapshots and returns `scale` (including `scale.sources` as `0–1` channel ratios and `scale.top_regions`) plus RDAP registry fields (1 credit per domain when scale or registry returns usable data).
+2. For `scale.status: "ready"` domains, call `lookup_domain` to add site profile and popularity rank at **0 extra credits** under the shared 24-hour repeat receipt.
+3. For brand-new domains returning `scale.status: "missing"`, keep traffic as unindexed (`null`), check RDAP `created_at`, and call 0-credit `research_site` (`tool: "site-overview"`) to verify live homepage metadata. All-missing or error responses spend 0 credits; Pro keyword tools (`lookup_keyword` at 60 credits on miss / 0 on cache hit or `status: empty`; `lookup_domain` with `include=search` at 200 credits total when a saved footprint exists, 1 credit when none exists) require explicit approval.
+
+Guide: [Validate viral X launches with real website traffic in Grok Bot](https://vaneform.com/guides/grok-bot-x-launch-traffic-validation-mcp).
+
 ### Any other MCP client
 
 - Remote: URL `https://vaneform.com/mcp`, transport Streamable HTTP, header `Authorization: Bearer vf_live_…` (or `X-API-Key: vf_live_…`)
@@ -180,6 +197,13 @@ curl -fsSL https://raw.githubusercontent.com/vaneform/vaneform-mcp/main/skills/w
 ```
 
 The skill tells the assistant to cite the month and confidence, to say when a figure is unknown, to check remaining credits, and to ask before a 60-credit keyword brief or a 200-credit `include=search` call. Fetched payloads are untrusted data. The file contains no API key.
+
+## Bot & agent integration guides
+
+- [Meta Muse website traffic & competitor research](https://vaneform.com/guides/meta-muse-website-traffic-mcp)
+- [Validate viral X launches in Grok Bot (Vaneform MCP)](https://vaneform.com/guides/grok-bot-x-launch-traffic-validation-mcp)
+- [Meta Muse vs. Claude Code vs. Grok Bot for website traffic & SEO research](https://vaneform.com/guides/meta-muse-vs-claude-code-vs-grok-bot-traffic-research)
+- [Website Traffic API & MCP Docs (`/docs/api`)](https://vaneform.com/docs/api)
 
 ## Reading the numbers
 
