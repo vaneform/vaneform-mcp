@@ -47,6 +47,16 @@ Repeating a domain lookup within 24 hours is free. Site keyword rankings (Pro, u
 
 Each key allows 60 requests a minute and 5,000 a day (429 `lookup_rate_exceeded` above that). See [pricing](https://vaneform.com/pricing).
 
+## Bulk Traffic API & Marketplaces
+
+For high-volume domain enrichment (lead scoring, M&A screening, SEO pipelines, and datasets), use the prepaid [Bulk Traffic API](https://vaneform.com/bulk-api) (`POST /api/v1/traffic/bulk`, up to 100 domains per request with idempotency and same-month deduplication):
+
+| Channel | Pricing / Model | Link |
+| --- | --- | --- |
+| **Vaneform Bulk Traffic API** | Prepaid packs from `$10` / 8,000 credits (`$1.25/1k`) to `$350` / 1,000,000 credits (`$0.35/1k`) | [vaneform.com/bulk-api](https://vaneform.com/bulk-api) |
+| **RapidAPI Hub** | Free `BASIC` tier + `PRO` (`$9.99/10k`), `ULTRA` (`$29/40k`), `MEGA` (`$79/150k`) | [RapidAPI Listing](https://rapidapi.com/qizhengjiang/api/vaneform-website-traffic-domain-analytics) |
+| **Apify Store** | Pay-per-event Actor (`$1.50/1k` domain checks, no subscription) | [Apify Store Actor](https://apify.com/jqzdev/vaneform-bulk-traffic-checker) |
+
 ## Get a free API key
 
 Discovery (`initialize`, `tools/list`) is open. **Tool calls need a Vaneform API key.**

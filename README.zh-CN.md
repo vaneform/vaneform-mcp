@@ -23,6 +23,16 @@
 
 每个 Key 每分钟 60 次、每天 5000 次，超出返回 429 `lookup_rate_exceeded`。详见 [定价](https://vaneform.com/pricing)。
 
+## 批量流量 API 与应用市场
+
+如需大批量域名流量筛查（销售线索评分、并购初筛、SEO 数据管道），可直接使用预付费 [Bulk Traffic API](https://vaneform.com/bulk-api)（`POST /api/v1/traffic/bulk`，单次最多 100 个域名，支持幂等键与当月去重）或以下托管市场：
+
+| 渠道 | 定价 / 模式 | 链接 |
+| --- | --- | --- |
+| **Vaneform Bulk Traffic API** | 预付费流量包：`$10` / 8,000 次（`$1.25/千次`）至 `$350` / 1,000,000 次（`$0.35/千次`） | [vaneform.com/bulk-api](https://vaneform.com/bulk-api) |
+| **RapidAPI Hub** | 含免费 `BASIC` 套餐及 `PRO`（`$9.99/1万次`）、`ULTRA`（`$29/4万次`）、`MEGA`（`$79/15万次`） | [RapidAPI 页面](https://rapidapi.com/qizhengjiang/api/vaneform-website-traffic-domain-analytics) |
+| **Apify Store** | 按次付费 Actor（`$1.50/千次` 域名查询，无需订阅） | [Apify Store Actor](https://apify.com/jqzdev/vaneform-bulk-traffic-checker) |
+
 ## 获取免费 API Key
 
 `initialize` 和 `tools/list` 不需要 Key，调用工具需要。在 [vaneform.com](https://vaneform.com) 登录后，到 [vaneform.com/account/api](https://vaneform.com/account/api) 创建 Key，免费账号即可。远程端点可用 `Authorization: Bearer vf_live_…` 或 `X-API-Key: vf_live_…`；本地服务器和命令行设置 `VANEFORM_API_KEY`。
