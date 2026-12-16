@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs outbound HTTPS to the Vaneform MCP server at https://vaneform.com/mcp, or the vaneform CLI. The API key stays in the user's own environment. This skill contains no credential.
 metadata:
   author: vaneform
-  version: "0.1.3"
+  version: "0.1.4"
   site-discovery-name: vaneform-lookup
 ---
 
@@ -60,7 +60,7 @@ Do not use it for private analytics or for exact counts.
 
 ## Workflow
 
-The hosted server is `https://vaneform.com/mcp` (Streamable HTTP). The `vaneform-mcp` package is a local stdio proxy: its tool list is the hosted `tools/list`, so names and descriptions stay with the server. The package also ships a separate `vaneform` CLI. npx runs the bin that matches the package name, which is the stdio server, and does not treat later words as a different bin. Stdio is `npx -y github:vaneform/vaneform-mcp` before publish and `npx -y vaneform-mcp@0.1.3` after it. The CLI is `npx -p github:vaneform/vaneform-mcp vaneform example.com` before publish, and `npx -y --package=vaneform-mcp@0.1.3 vaneform example.com` after it. `npm exec -y --package=vaneform-mcp@0.1.3 -- vaneform example.com` is the same CLI.
+The hosted server is `https://vaneform.com/mcp` (Streamable HTTP). The `vaneform-mcp` package is a local stdio proxy: its tool list is the hosted `tools/list`, so names and descriptions stay with the server. The package also ships a separate `vaneform` CLI. npx runs the bin that matches the package name, which is the stdio server, and does not treat later words as a different bin. Stdio is `npx -y github:vaneform/vaneform-mcp` before publish and `npx -y vaneform-mcp@0.1.4` after it. The CLI is `npx -p github:vaneform/vaneform-mcp vaneform example.com` before publish, and `npx -y --package=vaneform-mcp@0.1.4 vaneform example.com` after it. `npm exec -y --package=vaneform-mcp@0.1.4 -- vaneform example.com` is the same CLI.
 
 `tools/list` is the contract for tool names, arguments, and the cost written in each tool description. The table matches the public API and the hosted tool descriptions as of 2026-11-14. If a live tool description disagrees with this file, follow the tool description and tell the user.
 

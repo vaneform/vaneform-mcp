@@ -32,6 +32,8 @@
 | **Vaneform Bulk Traffic API** | 预付费流量包：`$10` / 8,000 次（`$1.25/千次`）至 `$350` / 1,000,000 次（`$0.35/千次`） | [vaneform.com/bulk-api](https://vaneform.com/bulk-api) |
 | **RapidAPI Hub** | 含免费 `BASIC` 套餐及 `PRO`（`$9.99/1万次`）、`ULTRA`（`$29/4万次`）、`MEGA`（`$79/15万次`） | [RapidAPI 页面](https://rapidapi.com/qizhengjiang/api/vaneform-website-traffic-domain-analytics) |
 | **Apify Store** | 按次付费 Actor（`$1.50/千次` 域名查询，无需订阅） | [Apify Store Actor](https://apify.com/jqzdev/vaneform-bulk-traffic-checker) |
+| **n8n 社区节点** | `n8n-nodes-vaneform` 工作流节点，支持域名查询与 Bulk Traffic API | [npm (`n8n-nodes-vaneform`)](https://www.npmjs.com/package/n8n-nodes-vaneform) |
+| **Python SDK** | `vaneform-python` 官方 Python 客户端，支持 REST 与 Bulk Traffic API | [GitHub (`vaneform/vaneform-python`)](https://github.com/vaneform/vaneform-python) |
 
 ## 获取免费 API Key
 
@@ -68,14 +70,14 @@ Claude Desktop（本地代理，`claude_desktop_config.json`）：
 { "mcpServers": { "vaneform": { "command": "npx", "args": ["-y", "github:vaneform/vaneform-mcp"], "env": { "VANEFORM_API_KEY": "vf_live_…" } } } }
 ```
 
-这个包有两个命令。`npx` 会运行和包同名的 `vaneform-mcp`，那是 stdio 服务器，后面的词不会变成 CLI。stdio 在发布后是 `npx -y vaneform-mcp@0.1.3`。CLI 要用 `--package` 选中 `vaneform`。
+这个包有两个命令。`npx` 会运行和包同名的 `vaneform-mcp`，那是 stdio 服务器，后面的词不会变成 CLI。stdio 在发布后是 `npx -y vaneform-mcp@0.1.4`。CLI 要用 `--package` 选中 `vaneform`。
 
 ```bash
 export VANEFORM_API_KEY=vf_live_…
 npx -p github:vaneform/vaneform-mcp vaneform notion.so
 # 发布之后：
-npx -y --package=vaneform-mcp@0.1.3 vaneform --version
-npm exec -y --package=vaneform-mcp@0.1.3 -- vaneform --version
+npx -y --package=vaneform-mcp@0.1.4 vaneform --version
+npm exec -y --package=vaneform-mcp@0.1.4 -- vaneform --version
 ```
 
 ## Agent Skill
@@ -90,7 +92,7 @@ Skill 要求把流量数字写成第三方估算，注明月份和置信度，�
 
 ## 版本
 
-`package.json` 的 `0.1.3` 是 npm 客户端版本，还没发布。`server.json` 的 `1.4.3` 是 MCP Registry 上托管服务器的版本。两套版本各自递增，不要当成同一个数。发布步骤见 [RELEASING.md](RELEASING.md)。
+`package.json` 的 `0.1.4` 是 npm 客户端版本，还没发布。`server.json` 的 `1.4.3` 是 MCP Registry 上托管服务器的版本。两套版本各自递增，不要当成同一个数。发布步骤见 [RELEASING.md](RELEASING.md)。
 
 ## 集成指南与文档
 

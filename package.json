@@ -1,6 +1,6 @@
 {
   "name": "vaneform-mcp",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "MCP server, CLI and agent skill for Vaneform website traffic lookups (third-party estimates) and domain compares.",
   "keywords": [
     "mcp",

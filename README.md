@@ -56,6 +56,8 @@ For high-volume domain enrichment (lead scoring, M&A screening, SEO pipelines, a
 | **Vaneform Bulk Traffic API** | Prepaid packs from `$10` / 8,000 credits (`$1.25/1k`) to `$350` / 1,000,000 credits (`$0.35/1k`) | [vaneform.com/bulk-api](https://vaneform.com/bulk-api) |
 | **RapidAPI Hub** | Free `BASIC` tier + `PRO` (`$9.99/10k`), `ULTRA` (`$29/40k`), `MEGA` (`$79/150k`) | [RapidAPI Listing](https://rapidapi.com/qizhengjiang/api/vaneform-website-traffic-domain-analytics) |
 | **Apify Store** | Pay-per-event Actor (`$1.50/1k` domain checks, no subscription) | [Apify Store Actor](https://apify.com/jqzdev/vaneform-bulk-traffic-checker) |
+| **n8n Community Node** | `n8n-nodes-vaneform` workflow node for Vaneform domain lookups & Bulk Traffic API | [npm (`n8n-nodes-vaneform`)](https://www.npmjs.com/package/n8n-nodes-vaneform) |
+| **Python SDK** | `vaneform-python` typed Python client for the Vaneform REST & Bulk Traffic APIs | [GitHub (`vaneform/vaneform-python`)](https://github.com/vaneform/vaneform-python) |
 
 ## Get a free API key
 
@@ -108,7 +110,7 @@ The simplest Claude Desktop setup that passes your key is the local proxy. Edit 
 
 The package is not on npm yet, so `npx` installs it from GitHub. The first start takes a little longer because `prepare` runs `npm run build` once for a git install. That script does not run when the same package is later installed from the npm registry, and it does not send telemetry. If `npx` exits right away on an old system npm (Debian's packaged npm 9.2 does this with GitHub packages), run `npm install -g github:vaneform/vaneform-mcp` and use `"command": "vaneform-mcp"` with no args.
 
-After `vaneform-mcp@0.1.3` is published, the stdio server is `npx -y vaneform-mcp` or `npx -y vaneform-mcp@0.1.3` (the bin with the same name as the package, no further arguments). Until that release exists, the GitHub command above is the one that works. See [RELEASING.md](RELEASING.md).
+After `vaneform-mcp@0.1.4` is published, the stdio server is `npx -y vaneform-mcp` or `npx -y vaneform-mcp@0.1.4` (the bin with the same name as the package, no further arguments). Until that release exists, the GitHub command above is the one that works. See [RELEASING.md](RELEASING.md).
 
 ### Codex
 
@@ -146,9 +148,9 @@ The package has two bins. npx runs the one named `vaneform-mcp`, the stdio serve
 ```bash
 npx -p github:vaneform/vaneform-mcp vaneform --help
 # after npm publish:
-npx -y --package=vaneform-mcp@0.1.3 vaneform --version
-npx -y --package=vaneform-mcp@0.1.3 vaneform --help
-npm exec -y --package=vaneform-mcp@0.1.3 -- vaneform --version
+npx -y --package=vaneform-mcp@0.1.4 vaneform --version
+npx -y --package=vaneform-mcp@0.1.4 vaneform --help
+npm exec -y --package=vaneform-mcp@0.1.4 -- vaneform --version
 # or clone, then: npm install && npm link
 export VANEFORM_API_KEY=vf_live_…
 vaneform notion.so                       # traffic overview (1 credit; repeat within 24h free)
@@ -227,7 +229,7 @@ Two version series live in this repo. They move for different reasons and are no
 
 | Series | Where | Current | What it versions |
 | --- | --- | --- | --- |
-| npm client | `package.json` | 0.1.3 | This CLI, the stdio proxy, and the packaged skill. Not published yet. |
+| npm client | `package.json` | 0.1.4 | This CLI, the stdio proxy, and the packaged skill. Not published yet. |
 | MCP Registry | `server.json` | 1.4.3 | The hosted server record `io.github.jiangqizheng/vaneform-mcp` at `https://vaneform.com/mcp`. |
 
 `vaneform --version` prints the npm client version. The public HTTP API has its own OpenAPI `info.version` as well. A registry or API bump does not by itself bump the npm package, and an npm bump does not change the hosted server.

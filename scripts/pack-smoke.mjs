@@ -131,9 +131,21 @@ try {
     if (!text.startsWith('#!/usr/bin/env node\n')) fail(`${name} is missing the node shebang`)
   }
 
-  const cleanEnv = { ...process.env, VANEFORM_API_KEY: '', VANEFORM_MCP_URL: 'http://127.0.0.1:9/mcp' }
+  const emptyUserConfig = join(dir, 'empty-user.npmrc')
+  const emptyGlobalConfig = join(dir, 'empty-global.npmrc')
+  writeFileSync(emptyUserConfig, '')
+  writeFileSync(emptyGlobalConfig, '')
+
+  const cleanEnv = {
+    ...process.env,
+    VANEFORM_API_KEY: '',
+    VANEFORM_MCP_URL: 'http://127.0.0.1:9/mcp',
+    npm_config_userconfig: emptyUserConfig,
+    npm_config_globalconfig: emptyGlobalConfig,
+  }
   delete cleanEnv.NPM_TOKEN
   delete cleanEnv.NODE_AUTH_TOKEN
+  delete cleanEnv.npm_config_allow_scripts
   const version = spawnSync(process.execPath, [join(dir, 'package/dist/bin/vaneform.js'), '--version'], {
     encoding: 'utf8',
     env: cleanEnv,

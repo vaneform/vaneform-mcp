@@ -11,7 +11,7 @@ This checklist is for the maintainer who owns the npm account. This repository d
 
 Do not set them to the same number. The public OpenAPI `info.version` is a third series and is not edited here.
 
-`0.1.3` is the first version prepared for the npm registry. `0.1.2` exists only as a git revision; it was never published. On 2026-11-14, `npm view vaneform-mcp` and `https://registry.npmjs.org/vaneform-mcp` both returned 404. Re-check immediately before publishing. The first successful publish claims the name `vaneform-mcp`.
+`0.1.4` is the version prepared for the npm registry. `0.1.2` and `0.1.3` exist only as git revisions; they were never published. On 2026-11-14, `npm view vaneform-mcp` and `https://registry.npmjs.org/vaneform-mcp` both returned 404. Re-check immediately before publishing. The first successful publish claims the name `vaneform-mcp`.
 
 ## What is already true
 
@@ -36,11 +36,11 @@ npm pack --dry-run
 
 `pack:check` builds if `dist/` is missing, packs with `--ignore-scripts`, and runs the extracted tarball offline:
 
-- `vaneform --version` prints `0.1.3`
+- `vaneform --version` prints `0.1.4`
 - `vaneform --help` works
 - `vaneform github.com` with no key exits 2 and prints a browser link, against an endpoint that refuses connections
 - `vaneform-mcp` answers MCP `initialize`
-- `npm exec -y --offline --package=<tarball> -- vaneform --version` and `npx -y --offline --package=<tarball> vaneform --version` print `0.1.3` and exit
+- `npm exec -y --offline --package=<tarball> -- vaneform --version` and `npx -y --offline --package=<tarball> vaneform --version` print `0.1.4` and exit
 - After that tarball is installed, npx of the package name starts the stdio bin. The smoke test leaves stdin open, stops the process, and checks that the CLI version was not printed
 
 Open the tarball listing and confirm it contains `dist/`, `skills/website-traffic-lookup/SKILL.md`, both READMEs, and `LICENSE`. It must not contain `.env`, tests, `src/`, tokens, or private keys.
@@ -60,12 +60,12 @@ npm publish --access public
 
 ```bash
 npm view vaneform-mcp version
-npx -y --package=vaneform-mcp@0.1.3 vaneform --version
-npm exec -y --package=vaneform-mcp@0.1.3 -- vaneform --version
-npx -y vaneform-mcp@0.1.3
+npx -y --package=vaneform-mcp@0.1.4 vaneform --version
+npm exec -y --package=vaneform-mcp@0.1.4 -- vaneform --version
+npx -y vaneform-mcp@0.1.4
 ```
 
-The `--package` commands print `0.1.3` and do not need `VANEFORM_API_KEY`. The last command is the stdio server. The GitHub CLI install (`npx -p github:vaneform/vaneform-mcp vaneform --help`) stays valid, and `npx -y github:vaneform/vaneform-mcp` stays the stdio server.
+The `--package` commands print `0.1.4` and do not need `VANEFORM_API_KEY`. The last command is the stdio server. The GitHub CLI install (`npx -p github:vaneform/vaneform-mcp vaneform --help`) stays valid, and `npx -y github:vaneform/vaneform-mcp` stays the stdio server.
 
 Optional, only after the package exists and you are logged in as its owner: on npmjs.com, add a GitHub Actions trusted publisher for `vaneform/vaneform-mcp`. A later change can add a workflow. This release does not add one.
 

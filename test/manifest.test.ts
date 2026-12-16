@@ -17,7 +17,7 @@ describe('package manifest', () => {
     }
     const registry = JSON.parse(readFileSync(new URL('../server.json', import.meta.url), 'utf8')) as { version: string }
     expect(pkg.name).toBe('vaneform-mcp')
-    expect(pkg.version).toBe('0.1.3')
+    expect(pkg.version).toBe('0.1.4')
     expect(VERSION).toBe(pkg.version)
     expect(registry.version).toBe('1.4.3')
     expect(pkg.version).not.toBe(registry.version)

@@ -21,13 +21,13 @@ describe('documented commands', () => {
   it('gives the package-scoped CLI, the npm exec form, and the GitHub -p form', () => {
     for (const path of ['README.md', 'README.zh-CN.md', 'RELEASING.md']) {
       const body = text(path)
-      expect(body, path).toContain('npx -y --package=vaneform-mcp@0.1.3 vaneform --version')
-      expect(body, path).toContain('npm exec -y --package=vaneform-mcp@0.1.3 -- vaneform --version')
+      expect(body, path).toContain('npx -y --package=vaneform-mcp@0.1.4 vaneform --version')
+      expect(body, path).toContain('npm exec -y --package=vaneform-mcp@0.1.4 -- vaneform --version')
       expect(body, path).toContain('npx -p github:vaneform/vaneform-mcp vaneform')
     }
     const skill = text('skills/website-traffic-lookup/SKILL.md')
-    expect(skill).toContain('npx -y --package=vaneform-mcp@0.1.3 vaneform example.com')
-    expect(skill).toContain('npm exec -y --package=vaneform-mcp@0.1.3 -- vaneform example.com')
+    expect(skill).toContain('npx -y --package=vaneform-mcp@0.1.4 vaneform example.com')
+    expect(skill).toContain('npm exec -y --package=vaneform-mcp@0.1.4 -- vaneform example.com')
     expect(skill).toContain('npx -p github:vaneform/vaneform-mcp vaneform example.com')
     expect(skill).toContain('npx skills add vaneform/vaneform-mcp --skill website-traffic-lookup')
     expect(skill).toContain('name: website-traffic-lookup')
