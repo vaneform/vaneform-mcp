@@ -85,6 +85,7 @@ try {
     'package/dist/index.js',
     'package/dist/index.d.ts',
     'package/dist/client.js',
+    'package/skills/bulk-domain-traffic-audit/SKILL.md',
     'package/skills/website-traffic-lookup/SKILL.md',
     'package/README.md',
     'package/README.zh-CN.md',

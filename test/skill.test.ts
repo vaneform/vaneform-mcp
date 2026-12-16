@@ -13,7 +13,7 @@ function field(key: string): string {
 describe('website-traffic-lookup skill', () => {
   it('keeps the canonical name and matches the Agent Skills frontmatter rules', () => {
     const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string }
-    expect(readdirSync(new URL('../skills', import.meta.url))).toEqual(['website-traffic-lookup'])
+    expect(readdirSync(new URL('../skills', import.meta.url)).sort()).toEqual(['bulk-domain-traffic-audit', 'website-traffic-lookup'])
     expect(field('name')).toBe('website-traffic-lookup')
     expect(field('name')).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/u)
     expect(field('license')).toBe('MIT')
