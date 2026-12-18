@@ -4,7 +4,7 @@ import type { AddressInfo } from 'node:net'
 export const FAKE_TOOLS = [
   {
     name: 'lookup_domain',
-    description: 'Read a cached Vaneform domain snapshot.',
+    description: 'Read a Vaneform domain snapshot.',
     inputSchema: { type: 'object', required: ['domain'], properties: { domain: { type: 'string' } } },
   },
   {

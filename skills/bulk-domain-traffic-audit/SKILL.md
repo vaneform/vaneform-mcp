@@ -31,8 +31,8 @@ Before running a batch, call `get_account` (MCP) or `GET /api/v1/account` (0 cre
 
 | Channel / Plan | Batch Limit | Pricing / Billing Behavior |
 | --- | --- | --- |
-| **Hosted MCP (`compare_bulk`)** | Free: `3` domains/call · Pro: `30` domains/call | `1` credit per resolved domain; `status: "missing"` costs `0`; 24h free repeat receipt |
-| **REST Bulk Traffic API (`POST /api/v1/traffic/bulk`)** | `1–100` domains per request | Prepaid Bulk API packs from `$10 / 8,000` domains (`$1.25/1K`) down to `$350 / 1,000,000` (`$0.35/1K`), non-expiring; UTC calendar-month domain dedup + `Idempotency-Key` protection |
+| **Hosted MCP (`compare_bulk`)** | Free: `3` domains/call · Pro: `30` domains/call | 1 credit per new domain with usable traffic or registration. Missing and error rows cost 0. Repeats covered by a 24h receipt cost 0. |
+| **REST Bulk Traffic API (`POST /api/v1/traffic/bulk`)** | `1–100` domains per request | Prepaid Bulk API packs from `$10 / 8,000` domains (`$1.25/1K`) down to `$350 / 1,000,000` (`$0.35/1K`), non-expiring. `ok`, `stale_only` and `no_data` cost 1 Bulk credit per unique domain per UTC month. Errors and idempotent replays cost 0. |
 | **Bulk Registry Comparison (`POST /api/v1/registry/bulk`)** | `1–100` domains per request | RDAP/WHOIS creation date, expiry, registrar, and age metadata |
 
 Never split a list across dozens of calls to bypass plan caps without explicitly confirming the total credit cost with the user first.
@@ -42,9 +42,9 @@ Never split a list across dozens of calls to bypass plan caps without explicitly
 ### Option A: Hosted MCP (`https://vaneform.com/mcp`)
 1. Call `get_account` (0 credits) to check tier (`free` / `pro` / bulk balance).
 2. Normalize and deduplicate domains (lowercase bare hosts, strip `http://`, paths, ports).
-3. Run `compare_bulk` in batches up to the plan limit (`3` on Free, `30` on Pro) for `scale` + `registry` fields.
+3. Run `compare_bulk` in batches up to the plan limit (`3` on Free, `30` on Pro) for `scale` + `registry` fields. Free and Pro read cached data first. When requested, missing monthly visits and missing or expired registration records are checked independently. For `partial` results, check `scale.visits` directly. Leave absent traffic blank.
 4. For any high-priority `ready` domain needing DNS/SPF/DMARC or popularity details, follow up with `lookup_domain` within 24 hours (`0` extra credits via the shared receipt).
-5. For small niche domains returning `status: "missing"`, optionally call `0`-credit `research_site` (`mode: "site-overview"`) or `compare_bulk` rather than filling `0`.
+5. For domains with missing visits, keep the traffic field blank. For additional site context, call the 0-credit `research_site` tool with `tool: "site-overview"` and the domain in `q`.
 
 ### Option B: Bulk Traffic REST / SDK / n8n Pipelines (100 Domains per Call)
 Use the Bulk Traffic API (`https://vaneform.com/bulk-api`) or official SDKs:

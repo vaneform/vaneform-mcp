@@ -37,7 +37,7 @@ describe('format', () => {
   })
 
   it('explains a missing snapshot', () => {
-    expect(formatDomain({ domain: 'new.example', status: 'missing' })).toContain('not zero traffic')
+    expect(formatDomain({ domain: 'new.example', status: 'missing' })).toContain('Monthly traffic is unknown')
   })
 
   it('renders a compare table', () => {

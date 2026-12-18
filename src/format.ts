@@ -84,10 +84,7 @@ export function formatDomain(payload: unknown): string {
   const scale = asObj(body.scale)
   const lines: (string | null)[] = [`${str(body.domain) ?? '?'}  [${str(body.status) ?? 'unknown'}]`]
   if (body.status === 'missing') {
-    lines.push('  Not cached yet (this is not zero traffic).')
-    lines.push(
-      `  Run \`vaneform compare ${str(body.domain) ?? '<domain>'}\` to fetch traffic (1 credit per domain), or open it on vaneform.com.`,
-    )
+    lines.push('  Requested data unavailable. Monthly traffic is unknown.')
   }
   lines.push(
     row('Visits', visitsLine(scale)),

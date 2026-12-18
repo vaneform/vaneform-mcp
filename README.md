@@ -26,8 +26,8 @@ The local server proxies `tools/list` from the hosted server and does not embed 
 
 | Tool | What it does | Cost |
 | --- | --- | --- |
-| `lookup_domain` | Cached snapshot of a domain: visits (full-site or search), registry, site profile, link-rank popularity. Optional `include=baidu`. Optional `include=search` is Pro keyword rankings. | 1 credit. `search` can add up to 200 Pro credits; do not pass it unless the user agrees |
-| `compare_bulk` | Side-by-side visits and registry for several domains; fetches traffic when it is missing | 1 credit per domain with data. Free: up to 3 domains. Pro: up to 30 |
+| `lookup_domain` | Domain snapshot using cached data first: visits (full-site or search), registry, site profile, link-rank popularity. Optional `include=baidu`. Optional `include=search` is Pro keyword rankings. | 1 credit for a new usable result. A usable `search` footprint costs 200 Pro credits total. Ask before requesting it |
+| `compare_bulk` | Side-by-side visits and registry for several domains; checks missing visits and missing or expired registration records | 1 credit per domain with data. Free: up to 3 domains. Pro: up to 30 |
 | `compare_tld` | One name across suffixes (default `com,ai,io`) | 1 credit per domain with data |
 | `get_account` | Plan and remaining credits | free |
 | `lookup_keyword` | US keyword brief: volume, difficulty, CPC, Google occupancy (Pro). A cache hit is free | 60 credits on a successful miss. Ask before spending them |
@@ -131,9 +131,9 @@ Guide: [Meta Muse website traffic & competitor research](https://vaneform.com/gu
 
 Connect Grok Bot to `https://vaneform.com/mcp` (`transport: streamable-http`, header `Authorization: Bearer vf_live_…`) to cross-check domains from viral X launch threads against real web traction:
 
-1. Call `compare_bulk` first (up to 3 domains on Free, 30 on Pro): unlike cache-only `lookup_domain`, `compare_bulk` fetches missing visit snapshots and returns `scale` (including `scale.sources` as `0–1` channel ratios and `scale.top_regions`) plus RDAP registry fields (1 credit per domain when scale or registry returns usable data).
+1. Call `compare_bulk` first (up to 3 domains on Free, 30 on Pro): `compare_bulk` checks for the same missing data as `lookup_domain` and returns `scale` (including `scale.sources` as `0–1` channel ratios and `scale.top_regions`) plus RDAP registry fields (1 credit per domain when scale or registry returns usable data).
 2. For `scale.status: "ready"` domains, call `lookup_domain` to add site profile and popularity rank at **0 extra credits** under the shared 24-hour repeat receipt.
-3. For brand-new domains returning `scale.status: "missing"`, keep traffic as unindexed (`null`), check RDAP `created_at`, and call 0-credit `research_site` (`tool: "site-overview"`) to verify live homepage metadata. All-missing or error responses spend 0 credits; Pro keyword tools (`lookup_keyword` at 60 credits on miss / 0 on cache hit or `status: empty`; `lookup_domain` with `include=search` at 200 credits total when a saved footprint exists, 1 credit when none exists) require explicit approval.
+3. For brand-new domains returning `scale.status: "missing"`, keep unavailable traffic blank (`null`), check RDAP `created_at`, and call 0-credit `research_site` (`tool: "site-overview"`) to verify live homepage metadata. All-missing or error responses spend 0 credits; Pro keyword tools (`lookup_keyword` at 60 credits on miss / 0 on cache hit or `status: empty`; `lookup_domain` with `include=search` at 200 credits total when a saved footprint exists, 1 credit when none exists) require explicit approval.
 
 Guide: [Validate viral X launches with real website traffic in Grok Bot](https://vaneform.com/guides/grok-bot-x-launch-traffic-validation-mcp).
 
@@ -167,7 +167,7 @@ Output with no key set:
 
 ```text
 $ vaneform tools
-lookup_domain   Read a cached Vaneform domain snapshot: scale (full-site or search visits), registry, site profile, and link-rank popularity.
+lookup_domain   Read a Vaneform domain snapshot: scale (full-site or search visits), registry, site profile, and link-rank popularity.
 get_account     Read the caller plan, website lookup allowance, and credit balance.
 lookup_keyword  Read a US/EN keyword brief: monthly searches, difficulty, CPC, and Google occupancy.
 compare_bulk    Compare domains side by side.
@@ -220,7 +220,8 @@ The skill tells the assistant to cite the month and confidence, to say when a fi
 
 ## Reading the numbers
 
-- `status: "missing"` means Vaneform hasn't cached that domain yet. It does not mean zero traffic. `compare_bulk` fetches it.
+- Free and Pro read cached data first. When requested, missing monthly visits and missing or expired registration records are checked independently. `refresh_policy` is `cache_first` for requests including `scale` or `registry`. Other fields alone use `cache_only`.
+- For `partial` results, check `scale.visits` directly. Leave absent traffic blank. A standard lookup with usable data costs 1 Research Credit. An overall `missing` or `error` result costs 0. Repeats for the same account, host and charge kind within 24 hours cost 0.
 - Every estimate carries its month (`as_of`) and a `confidence` label. Quote them.
 - Cite results as "Vaneform (third-party traffic estimates)".
 

@@ -9,7 +9,7 @@
 - **`vaneform` 命令行**：`vaneform notion.so`、`vaneform compare a.com b.com`、`vaneform tld 名称`
 - **[`skills/website-traffic-lookup`](skills/website-traffic-lookup/SKILL.md)**：告诉 AI 助手什么时候查流量、怎么解读和引用结果
 
-工具：`lookup_domain`（域名缓存快照：访问量、环比、排名、国家、来源、注册信息，1 积分；`include=search` 最多再花 200 Pro 积分，须先征得同意）、`compare_bulk`（多站对比，Free 最多 3 个域名，Pro 最多 30 个）、`compare_tld`（同名不同后缀对比）、`get_account`（套餐和剩余积分，不扣积分）、`lookup_keyword`（关键词简报，Pro，未命中缓存花 60 积分）。托管端还会列出 5 个研究工具，文档标价为 0 积分；保存、监控和修改会写入用户的私人工作区，只有用户明确要求时才调用。`tools/list` 是当前契约，本地服务器只做转发。
+工具：`lookup_domain`（域名快照：访问量、环比、排名、国家、来源、注册信息，有可用结果的新域名扣 1 积分。`include=search` 有可用排名数据时合计扣 200 Pro 积分，须先征得同意）、`compare_bulk`（多站对比，Free 最多 3 个域名，Pro 最多 30 个）、`compare_tld`（同名不同后缀对比）、`get_account`（套餐和剩余积分，不扣积分）、`lookup_keyword`（关键词简报，Pro，未命中缓存花 60 积分）。托管端还会列出 5 个研究工具，文档标价为 0 积分；保存、监控和修改会写入用户的私人工作区，只有用户明确要求时才调用。`tools/list` 是当前契约，本地服务器只做转发。
 
 ## Free 与 Pro
 
@@ -103,7 +103,8 @@ Skill 要求把流量数字写成第三方估算，注明月份和置信度，�
 
 ## 解读
 
-- `status: "missing"` 表示还没有缓存快照，流量未知，留空不填零。用 `compare_bulk` 可以拉取流量（每个有数据的域名 1 积分）。
+- Free 和 Pro 均先读取缓存。请求 `scale` 或 `registry` 时返回 `cache_first`，分别尝试补查缺失的月访问量和缺失或过期的注册信息。其余字段单独请求时返回 `cache_only`。
+- `partial` 时直接查看 `scale.visits`，缺失的访问量留空。单域查询整体为 `missing` 或 `error` 时扣 0 积分。
 - 每个估算值都带月份（`as_of`）和置信度（`confidence`）。
 - 引用格式：Vaneform（数据：第三方流量估算）。
 

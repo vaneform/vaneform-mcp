@@ -5,12 +5,13 @@ const HELP = `vaneform ${VERSION} — website traffic lookups from the terminal 
 
 Usage
   vaneform <domain> [--include families]
-                                        Cached snapshot. Omit --include for the server default.
+                                        Checks missing visits and missing or expired registration on demand.
+                                        Omit --include for the server default.
                                         Adding search can spend 200 Pro credits. baidu is cache-only.
   vaneform compare <domain> <domain>…   Compare sites (1 credit per domain with data; Free max 3, Pro max 30)
   vaneform tld <name> [--suffixes com,ai,io]
                                         Compare one name across suffixes
-  vaneform keyword <query>              Pro US/EN keyword brief. A cache miss spends 60 credits.
+  vaneform keyword <query>              Pro US/EN keyword brief. A successful cache miss spends 60 credits.
   vaneform account                      Plan and remaining credits (spends 0)
   vaneform tools                        List the hosted MCP tools
 
